@@ -5,6 +5,7 @@ export class RenderedImage {
   #canvasFactory;
   #imageFactory;
   #serializer;
+  #additionalCss;
   #embeddedStylesheet;
 
   constructor(
@@ -14,6 +15,7 @@ export class RenderedImage {
     canvasFactory,
     imageFactory,
     serializer,
+    additionalCss = "",
   ) {
     this.#output = output;
     this.#stylesheetUrl = stylesheetUrl;
@@ -21,6 +23,7 @@ export class RenderedImage {
     this.#canvasFactory = canvasFactory;
     this.#imageFactory = imageFactory;
     this.#serializer = serializer;
+    this.#additionalCss = additionalCss;
     this.#embeddedStylesheet = "";
   }
 
@@ -157,13 +160,17 @@ export class RenderedImage {
       }),
     );
 
-    this.#embeddedStylesheet = cleanedCss.replace(fontPattern, (full, path) => {
+    const inlinedCss = cleanedCss.replace(fontPattern, (full, path) => {
       const dataUrl = replacements.get(path);
       if (!dataUrl) {
         return full;
       }
       return `url(${dataUrl})`;
     });
+
+    this.#embeddedStylesheet = this.#additionalCss
+      ? `${inlinedCss}\n${this.#additionalCss}`
+      : inlinedCss;
 
     return this.#embeddedStylesheet;
   }

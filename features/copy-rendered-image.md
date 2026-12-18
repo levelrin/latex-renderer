@@ -28,7 +28,7 @@ flowchart TD
   CheckAvailable -- "Yes" --> ShowCopying["Set button label to #quot;Copying...#quot;"]
 
   ShowCopying --> CheckCache{"Embedded KaTeX stylesheet is cached?"}
-  CheckCache -- "No" --> EmbedAssets["Fetch KaTeX stylesheet and Web Open Font Format 2 (WOFF2) fonts from Content Delivery Network (CDN) and embed as inline base64 data"]
+  CheckCache -- "No" --> EmbedAssets["Fetch KaTeX stylesheet and Web Open Font Format 2 (WOFF2) fonts from Content Delivery Network (CDN), embed fonts as inline base64 data, and append line-break spacing styles"]
   CheckCache -- "Yes" --> BuildSvg["Measure tight formula bounds and wrap centered markup with embedded stylesheet into a Scalable Vector Graphics (SVG) document"]
   EmbedAssets --> BuildSvg
 

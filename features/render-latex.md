@@ -28,7 +28,7 @@ flowchart TD
 title: Client-Side Automatic Rendering Algorithm
 ---
 flowchart TD
-  Start(["Browser loads #quot;index.html#quot;"]) --> LoadAssets["Load Bootstrap stylesheet and KaTeX library from Content Delivery Network (CDN)"]
+  Start(["Browser loads #quot;index.html#quot;"]) --> LoadAssets["Load Bootstrap stylesheet, KaTeX library from Content Delivery Network (CDN), and line-break spacing styles"]
   LoadAssets --> ListenInput["Listen for text changes in #quot;LaTeX Code#quot; textarea"]
   ListenInput --> TextChanged["Text changes in textarea"]
   TextChanged --> CancelTimer{"1-second timer is running?"}

@@ -255,3 +255,33 @@ test("centers the formula and trims extra width from wide display containers", a
   assert.equal(decodedSvg.includes("justify-content:center"), true);
   assert.equal(decodedSvg.includes("align-items:center"), true);
 });
+
+test("preserves line break spacing styles when creating an image from the rendered output", async () => {
+  const output = new FakeOutput("<span class=\"katex\">\\frac{1}{2}</span>");
+  const canvas = new FakeCanvas();
+  const loadedImages = [];
+  const network = new FakeNetwork({
+    "https://example.com/dist/katex.min.css": ".katex .katex-html>.katex-newline{display:block}",
+  });
+  const image = new RenderedImage(
+    output,
+    "https://example.com/dist/katex.min.css",
+    (url) => network.fetch(url),
+    () => canvas,
+    () => {
+      const next = new FakeImage();
+      loadedImages.push(next);
+      return next;
+    },
+    new FakeSerializer(),
+    ".katex .katex-html > .katex-newline { display: block; height: 0.75em; }",
+  );
+
+  await image.png();
+
+  const decodedSvg = decodeURIComponent(loadedImages[0].loadedSource);
+  assert.equal(
+    decodedSvg.includes(".katex .katex-html > .katex-newline { display: block; height: 0.75em; }"),
+    true,
+  );
+});

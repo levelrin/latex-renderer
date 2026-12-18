@@ -8,8 +8,9 @@ function start() {
   const output = document.getElementById("latex-output");
   const copyButton = document.getElementById("copy-image-button");
   const stylesheet = document.getElementById("katex-stylesheet");
+  const customStyle = document.getElementById("latex-style");
 
-  if (!input || !output || !copyButton || !stylesheet || !window.katex) {
+  if (!input || !output || !copyButton || !stylesheet || !customStyle || !window.katex) {
     return;
   }
 
@@ -33,6 +34,7 @@ function start() {
     () => document.createElement("canvas"),
     () => new window.Image(),
     new window.XMLSerializer(),
+    customStyle.textContent,
   );
   const clipboard = new Clipboard(
     navigator.clipboard,
