@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LaTeX Renderer</title>
+  <link rel="icon" href="./icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+    crossorigin="anonymous"
+  >
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+    crossorigin="anonymous"
+  >
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <script type="module" src="./main.js"></script>
+</head>
+<body class="bg-light">
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h1 class="mb-3">LaTeX Renderer</h1>
+
+        <div class="alert alert-info" role="note">
+          Your data never leaves your browser. This website is a purely client-side renderer, so your LaTeX code is processed on your device and is never sent anywhere.
+        </div>
+
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <label for="latex-input" class="form-label fw-semibold">LaTeX Code</label>
+            <textarea
+              id="latex-input"
+              class="form-control font-monospace"
+              rows="6"
+              placeholder="Enter LaTeX code, for example: \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}"
+              aria-describedby="latex-help"
+            ></textarea>
+            <div id="latex-help" class="form-text">
+              Your LaTeX code renders automatically 1 second after you stop typing.
+            </div>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="h6 text-muted mb-3">Rendered Output</h2>
+            <div id="latex-output" class="p-3 border rounded bg-white overflow-auto" style="min-height: 5rem;" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
