@@ -86,10 +86,12 @@ test("renders LaTeX code automatically one second after the user stops typing", 
 
   renderer.schedule("E = mc^2");
   assert.equal(output.textContent, "");
+  assert.equal(renderer.rendered, false);
 
   clock.finish();
   assert.equal(output.textContent, "rendered:E = mc^2");
   assert.equal(output.classList.contains("text-danger"), false);
+  assert.equal(renderer.rendered, true);
 });
 
 test("waits for the latest typing before rendering LaTeX code", () => {
